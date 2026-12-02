@@ -1,0 +1,126 @@
+[
+  {
+    "type": "event",
+    "name": "StartVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "creator",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "context",
+        "type": "bytes",
+        "indexed": false
+      },
+      {
+        "name": "executionScript",
+        "type": "bytes",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "CastVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "voter",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "supports",
+        "type": "bool",
+        "indexed": false
+      },
+      {
+        "name": "caster",
+        "type": "address",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ExecuteVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "CancelVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "PauseVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ResumeVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "QuietEndingExtendVote",
+    "inputs": [
+      {
+        "name": "voteId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "passing",
+        "type": "bool",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]

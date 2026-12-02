@@ -1,0 +1,150 @@
+[
+  {
+    "type": "event",
+    "name": "Signed",
+    "inputs": [
+      {
+        "name": "signer",
+        "type": "address",
+        "indexed": true
+      },
+      {
+        "name": "settingId",
+        "type": "uint256",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionSubmitted",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "disputable",
+        "type": "address",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionClosed",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionChallenged",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionSettled",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionDisputed",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionAccepted",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionVoided",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "type": "event",
+    "name": "ActionRejected",
+    "inputs": [
+      {
+        "name": "actionId",
+        "type": "uint256",
+        "indexed": true
+      },
+      {
+        "name": "challengeId",
+        "type": "uint256",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  }
+]

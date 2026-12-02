@@ -1,0 +1,29 @@
+[
+  {
+    "name": "StakeSet",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "_address",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "_courtID",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "_amount",
+        "indexed": false
+      },
+      {
+        "type": "uint256",
+        "name": "_amountAllCourts",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]

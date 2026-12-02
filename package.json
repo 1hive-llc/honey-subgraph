@@ -1,0 +1,23 @@
+{
+  "name": "honey-subgraph",
+  "version": "1.0.0",
+  "description": "Honey governance event index",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "test": "graph test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/1hive-llc/honey-subgraph.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.98.1",
+    "@graphprotocol/graph-ts": "^0.38.2",
+    "matchstick-as": "^0.6.0"
+  }
+}

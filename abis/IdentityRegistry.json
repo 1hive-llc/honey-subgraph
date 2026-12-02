@@ -1,0 +1,117 @@
+[
+  {
+    "name": "ApplicationSubmitted",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "applicationId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "account",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "applicant",
+        "indexed": true
+      },
+      {
+        "type": "bytes32",
+        "name": "evidenceHash",
+        "indexed": false
+      },
+      {
+        "type": "uint64",
+        "name": "challengeDeadline",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ApplicationFinalized",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "applicationId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "account",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "ApplicationRejected",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "applicationId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "account",
+        "indexed": true
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "MemberChallengeSubmitted",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "challengeId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "member",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "challenger",
+        "indexed": true
+      },
+      {
+        "type": "bytes32",
+        "name": "evidenceHash",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "MemberChallengeResolved",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "challengeId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "member",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "ruling",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]
