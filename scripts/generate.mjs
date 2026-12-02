@@ -12,7 +12,12 @@ const manifest=JSON.parse(await readFile(manifestPath,'utf8'));
 const address=name=>{const value=manifest.contracts?.[name];const addr=typeof value==='string'?value:value?.address;if(!/^0x[0-9a-f]{40}$/i.test(addr||''))throw Error(`Missing contract ${name}`);return addr;};
 const rpc=process.env.GRAPH_ETHEREUM_RPC;
 if (!rpc) throw Error('Set GRAPH_ETHEREUM_RPC to read the common pool from the configured deployment.');
+try {const url=new URL(rpc);if(url.protocol!=='https:' && !(url.protocol==='http:' && ['127.0.0.1','localhost','[::1]'].includes(url.hostname)))throw Error();} catch {throw Error('GRAPH_ETHEREUM_RPC must be HTTPS or loopback HTTP.');}
 const safeFetch=async (...args)=>{try {return await fetch(...args);} catch {throw Error('RPC request failed.');}};
+const readRpc=async(method,params)=>{const r=await safeFetch(rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('RPC request failed.');const body=await r.json().catch(()=>null);if(!body || body.error)throw Error('RPC request failed.');return body.result;};
+const chain=await readRpc('eth_chainId',[]);
+if (BigInt(chain)!==BigInt(manifest.chainId)) throw Error('RPC chain does not match the deployment manifest.');
+if(manifest.sourceBlock){const source=await readRpc('eth_getBlockByNumber',['0x'+BigInt(manifest.sourceBlock.blockNumber).toString(16),false]);if(!source?.hash || source.hash.toLowerCase()!==String(manifest.sourceBlock.blockHash).toLowerCase())throw Error('RPC source block does not match the deployment manifest.');}
 const response=await safeFetch(rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'eth_call',params:[{to:address('ConvictionVoting'),data:'0xfbfa77cf'},'latest']}),signal:AbortSignal.timeout(15000)});
 const result=await response.json();
 if (!response.ok || !/^0x0{24}[0-9a-f]{40}$/i.test(result.result || '')) throw Error('Unable to read the configured common pool.');
