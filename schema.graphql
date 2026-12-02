@@ -70,6 +70,8 @@ type Challenge @entity(immutable: false) {
   id: ID!
   actionId: BigInt!
   app: Bytes
+  blockNumber: BigInt!
+  logIndex: BigInt!
   status: String!
   createdAt: BigInt!
   updatedAt: BigInt!
