@@ -4,7 +4,7 @@ A self-hosted index of Honey governance events. Addresses and the starting block
 
 ## Build and run
 
-Use Node 22+, a container engine with Compose, and a deployment manifest. Supply the **earliest deployment receipt block**, not a later configuration checkpoint; an index starting later cannot reconstruct earlier events. `GRAPH_ETHEREUM_RPC` must be a read-only RPC for the same chain. The generator reads the common-pool address and reserved abstain ID from the configured Conviction Voting contract and places them only in the ignored generated manifest. They are pinned for that deployment: regenerate and reindex if either changes.
+Use Node 22+, a container engine with Compose, and a deployment manifest. Supply the **earliest deployment receipt block**, not a later configuration checkpoint; an index starting later cannot reconstruct earlier events. `GRAPH_ETHEREUM_RPC` must be a read-only RPC for the same chain. The generator reads the common-pool address and reserved abstain ID from the configured Conviction Voting contract and places them only in the ignored generated manifest. They are pinned for that deployment: regenerate and reindex if either changes. Graph-node can log its provider URL, so configure it with a public, credential-free endpoint; a private state endpoint may be supplied to the generator only through the environment.
 
 ```sh
 npm ci

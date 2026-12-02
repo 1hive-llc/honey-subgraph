@@ -40,6 +40,8 @@ type SupportEvent @entity(immutable: true) {
   direction: String!
   memberTotal: BigInt!
   proposalTotal: BigInt!
+  blockNumber: BigInt!
+  logIndex: BigInt!
   timestamp: BigInt!
 }
 type Decision @entity(immutable: false) {
@@ -60,9 +62,14 @@ type DecisionVote @entity(immutable: true) {
   supports: Boolean!
   timestamp: BigInt!
 }
+type AgreementAction @entity(immutable: true) {
+  id: ID!
+  app: Bytes!
+}
 type Challenge @entity(immutable: false) {
   id: ID!
   actionId: BigInt!
+  app: Bytes
   status: String!
   createdAt: BigInt!
   updatedAt: BigInt!
