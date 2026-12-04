@@ -1,0 +1,46 @@
+# Contributing to honey-subgraph
+
+## Honey standards
+
+Follow the [Principles](https://github.com/1hive-llc/honey-standards/blob/main/principles.md),
+[Protocol layer](https://github.com/1hive-llc/honey-standards/blob/main/protocol-layer.md),
+and [Indexer guide](https://github.com/1hive-llc/honey-standards/blob/main/guides/indexer.md)
+for indexed data and freshness. Use the
+[Honey glossary](https://github.com/1hive-llc/honey-standards/blob/main/glossary.md)
+when describing member-facing concepts. This file supplies layer 4.
+
+## Local rules
+
+This repository owns the Graph schema, mappings, and deployment generator.
+Keep test inputs synthetic. Store generated manifests, builds, and deployment
+coordinates outside the repository. Index events serve as observations.
+Coordinate schema, ABI, and deployment changes with consumers before release.
+
+## Set up and run checks
+
+Use Node.js 22, Docker on Linux x86-64, and the `script` terminal utility.
+Install with Git read access to the pinned SDK release while it is private.
+Keep the root Zod version aligned with the SDK. The Graph CLI still uses Zod 3
+in its development dependency tree.
+
+```sh
+npm ci
+npm run check
+npm audit --audit-level=high --omit=dev
+npm run test:leaks
+```
+
+Set `GRAPH_OUTPUT_ROOT` to an existing scratch directory outside the checkout
+to choose where checks generate their files. See the [README](README.md) for
+optional integration against a local fork.
+
+## Propose a change
+
+Describe changes to the schema, ABI or data sources and name affected consumers.
+Include the checks run and a deployment CID comparison when preserving mapping
+compatibility.
+
+## Security reporting
+
+Use the private reporting channel in [SECURITY.md](SECURITY.md). Include the
+affected revision, impact, and redacted evidence in the private report.
