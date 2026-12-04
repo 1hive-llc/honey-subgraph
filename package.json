@@ -5,7 +5,10 @@
   "scripts": {
     "codegen": "graph codegen",
     "build": "graph build",
-    "test": "graph test"
+    "test": "node --test tests/generator.test.mjs",
+    "fixture": "node scripts/fixture.mjs",
+    "check": "npm test && node scripts/check.mjs",
+    "test:leaks": "node scripts/test-leaks.mjs"
   },
   "repository": {
     "type": "git",
@@ -19,5 +22,12 @@
     "@graphprotocol/graph-cli": "^0.98.1",
     "@graphprotocol/graph-ts": "^0.38.2",
     "matchstick-as": "^0.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@1hive/honey-sdk": "git+https://github.com/1hive-llc/honey-sdk.git#v0.1.0",
+    "zod": "4.6.6"
   }
 }
