@@ -1,0 +1,97 @@
+type Deployment @entity(immutable: true) {
+  id: ID!
+  convictionVoting: Bytes!
+  decisionVoting: Bytes!
+  agreement: Bytes!
+  honey: Bytes!
+}
+type Proposal @entity(immutable: false) {
+  id: ID!
+  number: BigInt!
+  title: String!
+  link: Bytes!
+  creator: Bytes
+  actionId: BigInt
+  requestedAmount: BigInt!
+  stable: Boolean!
+  beneficiary: Bytes
+  type: String!
+  status: String!
+  totalSupport: BigInt!
+  abstain: Boolean!
+  createdAt: BigInt!
+  support: [ProposalSupport!]! @derivedFrom(field: "proposal")
+}
+type ProposalAction @entity(immutable: true) {
+  id: ID!
+  proposal: Proposal!
+}
+type ProposalSupport @entity(immutable: false) {
+  id: ID!
+  proposal: Proposal!
+  member: Bytes!
+  amount: BigInt!
+}
+type SupportEvent @entity(immutable: true) {
+  id: ID!
+  proposal: Proposal!
+  member: Bytes!
+  amount: BigInt!
+  direction: String!
+  memberTotal: BigInt!
+  proposalTotal: BigInt!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}
+type Decision @entity(immutable: false) {
+  id: ID!
+  number: BigInt!
+  creator: Bytes!
+  context: Bytes!
+  executionScript: Bytes!
+  executedAt: BigInt
+  status: String!
+  createdAt: BigInt!
+}
+type DecisionVote @entity(immutable: true) {
+  id: ID!
+  decision: Decision!
+  member: Bytes!
+  caster: Bytes!
+  supports: Boolean!
+  timestamp: BigInt!
+}
+type AgreementAction @entity(immutable: true) {
+  id: ID!
+  app: Bytes!
+}
+type Challenge @entity(immutable: false) {
+  id: ID!
+  actionId: BigInt!
+  app: Bytes
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  status: String!
+  createdAt: BigInt!
+  updatedAt: BigInt!
+}
+type AgreementSigner @entity(immutable: false) {
+  id: ID!
+  settingId: BigInt!
+  signedAt: BigInt!
+}
+type Keeper @entity(immutable: false) {
+  id: ID!
+  status: String!
+  stake: BigInt
+  updatedAt: BigInt!
+}
+type PoolMovement @entity(immutable: true) {
+  id: ID!
+  token: Bytes!
+  from: Bytes!
+  to: Bytes!
+  amount: BigInt!
+  timestamp: BigInt!
+}

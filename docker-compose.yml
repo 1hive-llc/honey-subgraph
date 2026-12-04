@@ -1,0 +1,38 @@
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: graph-node
+      POSTGRES_PASSWORD: local-graph-node
+      POSTGRES_DB: graph-node
+      POSTGRES_INITDB_ARGS: '--encoding=UTF8 --locale=C'
+    volumes:
+      - postgres:/var/lib/postgresql/data
+  ipfs:
+    image: docker.io/ipfs/kubo:v0.32.1
+    ports:
+      - "127.0.0.1:38105:5001"
+    volumes:
+      - ipfs:/data/ipfs
+  graph-node:
+    image: docker.io/graphprotocol/graph-node:v0.40.0
+    depends_on:
+      - postgres
+      - ipfs
+    ports:
+      - '127.0.0.1:38100:8000'
+      - '127.0.0.1:38101:8001'
+      - '127.0.0.1:38102:8020'
+      - '127.0.0.1:38103:8030'
+      - '127.0.0.1:38104:8040'
+    environment:
+      postgres_host: postgres
+      postgres_user: graph-node
+      postgres_pass: local-graph-node
+      postgres_db: graph-node
+      ipfs: 'ipfs:5001'
+      ethereum: 'gnosis:${GRAPH_ETHEREUM_RPC:?Set GRAPH_ETHEREUM_RPC}'
+      GRAPH_LOG: ${GRAPH_LOG:-info}
+volumes:
+  postgres:
+  ipfs:
