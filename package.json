@@ -8,7 +8,8 @@
     "test": "node --test tests/generator.test.mjs",
     "fixture": "node scripts/fixture.mjs",
     "check": "npm test && node scripts/check.mjs",
-    "test:leaks": "node scripts/test-leaks.mjs"
+    "test:leaks": "node scripts/test-leaks.mjs",
+    "prepare": "node scripts/install-hooks.mjs"
   },
   "repository": {
     "type": "git",
