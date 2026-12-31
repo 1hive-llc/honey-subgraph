@@ -95,3 +95,82 @@ type PoolMovement @entity(immutable: true) {
   amount: BigInt!
   timestamp: BigInt!
 }
+type DecisionChallenge @entity(immutable: true) {
+  id: ID!
+  decision: Decision!
+}
+type CourtDispute @entity(immutable: false) {
+  id: ID!
+  adapterDisputeId: BigInt!
+  metadata: Bytes!
+  period: Int!
+  klerosRuling: BigInt
+  agreementRuling: BigInt
+  finalised: Boolean!
+  createdAt: BigInt!
+  createdBlock: BigInt!
+  updatedAt: BigInt!
+  finalisedAt: BigInt
+  finalisedBlock: BigInt
+}
+type AdapterDisputeLookup @entity(immutable: true) {
+  id: ID!
+  coreId: BigInt!
+}
+type CourtEvidence @entity(immutable: true) {
+  id: ID!
+  adapterDisputeId: BigInt!
+  dispute: CourtDispute
+  submitter: Bytes!
+  evidence: Bytes!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}
+type CourtPeriodChange @entity(immutable: true) {
+  id: ID!
+  coreDisputeId: BigInt!
+  dispute: CourtDispute
+  period: Int!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}
+type CourtDraw @entity(immutable: true) {
+  id: ID!
+  coreDisputeId: BigInt!
+  dispute: CourtDispute
+  roundId: BigInt!
+  voteId: BigInt!
+  juror: Bytes!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}
+type CourtVote @entity(immutable: true) {
+  id: ID!
+  coreDisputeId: BigInt!
+  dispute: CourtDispute
+  juror: Bytes!
+  voteIds: [BigInt!]!
+  choice: BigInt!
+  justification: String!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}
+type CourtRewardPenalty @entity(immutable: true) {
+  id: ID!
+  coreDisputeId: BigInt!
+  dispute: CourtDispute
+  roundId: BigInt!
+  juror: Bytes!
+  degreeOfCoherencyPnk: BigInt!
+  degreeOfCoherencyFee: BigInt!
+  amountPnk: BigInt!
+  amountFee: BigInt!
+  feeToken: Bytes!
+  blockNumber: BigInt!
+  logIndex: BigInt!
+  timestamp: BigInt!
+}

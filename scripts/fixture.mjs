@@ -12,7 +12,10 @@ export const manifest = {
   kind: 'test-dao',
   chainId: 100,
   sourceBlock: { blockNumber: 12, blockHash: hash },
-  contracts: Object.fromEntries(names.map((name, index) => [name, { address: address(index + 1) }])),
+  contracts: {
+    ...Object.fromEntries(names.map((name, index) => [name, { address: address(index + 1) }])),
+    DisputeKit: { address: address(10) },
+  },
   tokens: { HNY: address(3), STABLE: address(7) },
   collateralSpender: address(6),
   agreementAdapter: address(9),
@@ -28,6 +31,9 @@ export async function fixtureRequest(_url, { body }) {
   if (method === 'eth_call' && params[0].to === manifest.contracts.ConvictionVoting.address) {
     if (params[0].data === '0xfbfa77cf') result = '0x' + address(8).slice(2).padStart(64, '0');
     if (params[0].data === '0x1522eb43') result = '0x' + '1'.padStart(64, '0');
+  }
+  if (method === 'eth_call' && params[0].to === manifest.contracts.KeeperCore.address && params[0].data === '0x2e1daf2f') {
+    result = '0x' + address(11).slice(2).padStart(64, '0');
   }
   if (result === undefined) throw Error('Unexpected synthetic RPC request.');
   return Response.json({ jsonrpc: '2.0', id, result });

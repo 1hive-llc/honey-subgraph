@@ -1,6 +1,23 @@
 [
   {
-    "name": "StakeSet",
+    "name": "NewPeriod",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "_disputeID",
+        "indexed": true
+      },
+      {
+        "type": "uint8",
+        "name": "_period",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "Draw",
     "type": "event",
     "inputs": [
       {
@@ -10,17 +27,64 @@
       },
       {
         "type": "uint256",
-        "name": "_courtID",
+        "name": "_disputeID",
         "indexed": true
       },
       {
         "type": "uint256",
-        "name": "_amount",
+        "name": "_roundID",
         "indexed": false
       },
       {
         "type": "uint256",
-        "name": "_amountAllCourts",
+        "name": "_voteID",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "JurorRewardPenalty",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "address",
+        "name": "_account",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "_disputeID",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "_roundID",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "_degreeOfCoherencyPnk",
+        "indexed": false
+      },
+      {
+        "type": "uint256",
+        "name": "_degreeOfCoherencyFee",
+        "indexed": false
+      },
+      {
+        "type": "int256",
+        "name": "_amountPnk",
+        "indexed": false
+      },
+      {
+        "type": "int256",
+        "name": "_amountFee",
+        "indexed": false
+      },
+      {
+        "type": "address",
+        "name": "_feeToken",
         "indexed": false
       }
     ],

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "VoteCast",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "_coreDisputeID",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "_juror",
+        "indexed": true
+      },
+      {
+        "type": "uint256[]",
+        "name": "_voteIDs",
+        "indexed": false
+      },
+      {
+        "type": "uint256",
+        "name": "_choice",
+        "indexed": true
+      },
+      {
+        "type": "string",
+        "name": "_justification",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]
