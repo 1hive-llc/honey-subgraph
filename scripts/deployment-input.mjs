@@ -10,6 +10,7 @@ export function deploymentInput(input) {
   return {
     chainId: fork.chainId,
     sourceBlock: fork.seedCheckpoint,
+    ...(contracts.KlerosAgreementAdapter ? { agreementAdapter: contracts.KlerosAgreementAdapter } : {}),
     contracts: {
       ConvictionVoting: contracts.ConvictionVoting,
       DecisionVoting: contracts.DecisionVoting,
@@ -17,6 +18,7 @@ export function deploymentInput(input) {
       Honey: contracts.DemoHoney,
       IdentityRegistry: contracts.OptimisticIdentityRegistry,
       KeeperCore: contracts.KlerosCore,
+      ...(contracts.DisputeKit ? { DisputeKit: contracts.DisputeKit } : {}),
     },
   };
 }

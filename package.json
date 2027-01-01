@@ -30,5 +30,13 @@
   "dependencies": {
     "@1hive/honey-sdk": "git+https://github.com/1hive-llc/honey-sdk.git#v0.1.0",
     "zod": "4.6.6"
+  },
+  "overrides": {
+    "viem": {
+      "ws": "8.23.4"
+    },
+    "isows": {
+      "ws": "7.5.16"
+    }
   }
 }

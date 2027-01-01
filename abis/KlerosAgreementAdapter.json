@@ -1,0 +1,73 @@
+[
+  {
+    "name": "DisputeCreated",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "disputeId",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "coreId",
+        "indexed": true
+      },
+      {
+        "type": "bytes",
+        "name": "metadata",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "EvidenceSubmitted",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "disputeId",
+        "indexed": true
+      },
+      {
+        "type": "address",
+        "name": "submitter",
+        "indexed": true
+      },
+      {
+        "type": "bytes",
+        "name": "evidence",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  },
+  {
+    "name": "RulingReceived",
+    "type": "event",
+    "inputs": [
+      {
+        "type": "uint256",
+        "name": "disputeId",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "coreId",
+        "indexed": true
+      },
+      {
+        "type": "uint256",
+        "name": "klerosRuling",
+        "indexed": false
+      },
+      {
+        "type": "uint256",
+        "name": "agreementRuling",
+        "indexed": false
+      }
+    ],
+    "anonymous": false
+  }
+]

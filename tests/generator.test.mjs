@@ -14,6 +14,10 @@ test('the fixture writes a manifest and sources, including the additional pool t
   assert.match(yaml, /startBlock: 5/);
   assert.match(yaml, /abstainId:\s+type: String\s+data: "1"/);
   assert.match(yaml, /name: PoolToken2/);
+  assert.match(yaml, /name: SortitionModule[\s\S]*address: "0x000000000000000000000000000000000000000b"[\s\S]*StakeSet\(indexed address,uint256,uint256,uint256\)/);
+  assert.match(yaml, /name: KeeperCore[\s\S]*NewPeriod\(indexed uint256,uint8\)[\s\S]*Draw\(indexed address,indexed uint256,uint256,uint256\)[\s\S]*JurorRewardPenalty\(indexed address,indexed uint256,indexed uint256,uint256,uint256,int256,int256,address\)/);
+  assert.match(yaml, /name: KlerosAgreementAdapter[\s\S]*DisputeCreated\(indexed uint256,indexed uint256,bytes\)[\s\S]*EvidenceSubmitted\(indexed uint256,indexed address,bytes\)[\s\S]*RulingReceived\(indexed uint256,indexed uint256,uint256,uint256\)/);
+  assert.match(yaml, /name: DisputeKit[\s\S]*VoteCast\(indexed uint256,indexed address,uint256\[\],indexed uint256,string\)/);
   assert.ok(yaml.includes(manifest.contracts.ConvictionVoting.address));
   assert.deepEqual(JSON.parse(await readFile(join(dir, 'deployment.json'), 'utf8')), manifest);
 });
@@ -42,7 +46,7 @@ test('a generated local-fork manifest preserves the indexer role names', async (
       ...addresses, DemoHoney: addresses.Honey, KlerosCore: addresses.KeeperCore,
       OptimisticIdentityRegistry: addresses.IdentityRegistry,
       Kernel: addresses.Agreement, KlerosAgreementAdapter: manifest.agreementAdapter,
-      DisputeKit: addresses.Agreement, IdentityRegistryEligibility: addresses.Agreement,
+      DisputeKit: addresses.DisputeKit, IdentityRegistryEligibility: addresses.Agreement,
     },
     court: manifest.court,
     seed: {
@@ -55,5 +59,6 @@ test('a generated local-fork manifest preserves the indexer role names', async (
   });
   assert.equal(fork.chainId, 31337);
   assert.equal(fork.sourceBlock.blockNumber, 20);
+  assert.equal(fork.agreementAdapter, manifest.agreementAdapter);
   assert.deepEqual(fork.contracts, addresses);
 });
